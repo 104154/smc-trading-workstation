@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d14">
+  <title>SMC Trading Desk</title>
+  <meta name="description" content="專注、簡潔的 SMC／ICT 交易工作台：行情、結構、區間、風險與交易紀錄。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="回到工作台">
+      <span class="brand-mark">S</span>
+      <span><strong>SMC</strong><small>TRADING DESK</small></span>
+    </a>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4"></path></svg>
+      <input id="symbolSearch" value="BTC / USDT" aria-label="搜尋交易品種">
+    </label>
+    <div class="market-status"><span></span><b id="clock">--:--:--</b><small>台北</small></div>
+  </header>
+
+  <main class="workspace">
+    <section class="chart-panel">
+      <div class="instrument-bar">
+        <div>
+          <span class="eyebrow">現貨</span>
+          <h1 id="instrumentName">BTC / USDT</h1>
+        </div>
+        <div class="quote">
+          <strong id="lastPrice">67,842.30</strong>
+          <span class="positive" id="change">+2.84%</span>
+        </div>
+        <div class="ohlc">
+          <span>O <b id="openPrice">66,120.8</b></span>
+          <span>H <b id="highPrice">68,214.0</b></span>
+          <span>L <b id="lowPrice">65,804.2</b></span>
+          <span>C <b id="closePrice">67,842.3</b></span>
+        </div>
+      </div>
+
+      <nav class="toolbar" aria-label="圖表工具">
+        <button class="tool active" data-tool="cursor" title="游標">↖</button>
+        <button class="tool" data-tool="line" title="趨勢線">／</button>
+        <button class="tool" data-tool="hline" title="水平線">—</button>
+        <button class="tool" data-tool="rect" title="矩形區間">□</button>
+        <span class="tool-divider"></span>
+        <button class="tf active" data-tf="15m">15m</button>
+        <button class="tf" data-tf="1h">1H</button>
+        <button class="tf" data-tf="4h">4H</button>
+        <button class="tf" data-tf="1d">日線</button>
+      </nav>
+
+      <div class="chart-wrap" id="chartWrap">
+        <canvas id="chart" aria-label="價格走勢圖"></canvas>
+        <div class="chart-toast" id="chartToast">BOS 連續突破 · 偏多</div>
+      </div>
+
+      <div class="legend">
+        <span><i class="green"></i> 多頭結構</span>
+        <span><i class="red"></i> 空頭結構</span>
+        <span><i class="amber"></i> POC</span>
+        <span><i class="violet"></i> FAIR VALUE GAP</span>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <nav class="tabs" aria-label="工作台面板">
+        <button class="tab active" data-panel="brief">簡報</button>
+        <button class="tab" data-panel="risk">風險</button>
+        <button class="tab" data-panel="journal">日誌</button>
+      </nav>
+
+      <div class="panel active" id="brief">
+        <div class="bias-card">
+          <div>
+            <span class="eyebrow">盤勢判讀</span>
+            <h2>偏多續漲</h2>
+          </div>
+          <span class="bias-score">78</span>
+        </div>
+
+        <article class="insight">
+          <span class="step">01</span>
+          <div>
+            <h3>高週期結構</h3>
+            <p>日線維持 HH / HL；價格位於折價區上緣，方向仍以做多為主。</p>
+          </div>
+        </article>
+        <article class="insight">
+          <span class="step">02</span>
+          <div>
+            <h3>流動性目標</h3>
+            <p>上方等高點為主要磁吸區，第一目標可先看 68,900 附近。</p>
+          </div>
+        </article>
+        <article class="insight warning">
+          <span class="step">03</span>
+          <div>
+            <h3>執行條件</h3>
+            <p>等待 15 分鐘小週期回測不破；若直接追價，暫不進場。</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="panel" id="risk">
+        <h2>風險計算</h2>
+        <div class="field-grid">
+          <label>進場價 <input id="entry" type="number" value="67842"></label>
+          <label>停損價 <input id="stop" type="number" value="66240"></label>
+          <label>目標價 <input id="target" type="number" value="70500"></label>
+          <label>帳戶金額 <input id="account" type="number" value="10000"></label>
+          <label>風險比例 <div class="suffix"><input id="risk" type="number" value="1"><span>%</span></div></label>
+        </div>
+        <div class="risk-summary">
+          <div><span>風險報酬比</span><strong id="rr">1 : 1.66</strong></div>
+          <div><span>預計風險</span><strong id="riskAmount">$100.00</strong></div>
+          <div><span>建議倉位</span><strong id="positionSize">0.0624 BTC</strong></div>
+        </div>
+      </div>
+
+      <div class="panel" id="journal">
+        <div class="panel-heading">
+          <h2>交易日誌</h2>
+          <button id="addTrade">新增</button>
+        </div>
+        <div class="trade-list" id="tradeList">
+          <article class="trade">
+            <div><strong>BTC / USDT</strong><span class="trade-long">LONG</span></div>
+            <p>進場 67,842　停損 66,240</p>
+            <div class="trade-foot"><span>今日</span><strong class="positive">+1.42R</strong></div>
+          </article>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <p>規則式輔助工具，僅供教育與研究，不構成投資建議。</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
